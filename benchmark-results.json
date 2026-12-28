@@ -1,0 +1,85 @@
+{
+  "tokenizer": "tiktoken 0.14.0 / o200k_base",
+  "cases": [
+    {
+      "case": "repeated_progress",
+      "kind": "synthetic",
+      "format": "rle",
+      "raw": 3207,
+      "packed": 27,
+      "receipt_tokens": 65,
+      "exact_roundtrip": true
+    },
+    {
+      "case": "interleaved_tool_trace",
+      "kind": "synthetic",
+      "format": "dict",
+      "raw": 3509,
+      "packed": 2038,
+      "receipt_tokens": 63,
+      "exact_roundtrip": true
+    },
+    {
+      "case": "chinese_ui_checks",
+      "kind": "synthetic",
+      "format": "rle",
+      "raw": 2173,
+      "packed": 39,
+      "receipt_tokens": 62,
+      "exact_roundtrip": true
+    },
+    {
+      "case": "many_unique_lines",
+      "kind": "synthetic",
+      "format": "raw",
+      "raw": 3368,
+      "packed": 3368,
+      "receipt_tokens": 0,
+      "exact_roundtrip": true
+    },
+    {
+      "case": "short_result",
+      "kind": "synthetic",
+      "format": "raw",
+      "raw": 6,
+      "packed": 6,
+      "receipt_tokens": 0,
+      "exact_roundtrip": true
+    },
+    {
+      "case": "mixed_warning",
+      "kind": "synthetic",
+      "format": "rle",
+      "raw": 1510,
+      "packed": 40,
+      "receipt_tokens": 61,
+      "exact_roundtrip": true
+    },
+    {
+      "case": "json_lines",
+      "kind": "synthetic",
+      "format": "rle",
+      "raw": 2531,
+      "packed": 41,
+      "receipt_tokens": 65,
+      "exact_roundtrip": true
+    },
+    {
+      "case": "actual_unit_test_output",
+      "kind": "actual local unittest output",
+      "format": "raw",
+      "raw": 305,
+      "packed": 305,
+      "receipt_tokens": 0,
+      "exact_roundtrip": true
+    }
+  ],
+  "total_payload_before": 16609,
+  "total_payload_after": 5864,
+  "capsule_receipts": 316,
+  "skill_activation_once_tokens": 481,
+  "payload_reduction_percent": 64.69,
+  "illustrative_net_after_one_skill_and_receipts": 6661,
+  "illustrative_net_reduction_percent": 59.9,
+  "scope": "8 local fixtures (7 synthetic, 1 actual test output), exact UTF-8 reconstruction, no model calls. Not billing, actual task performance or quality benchmark; no conversation headers, tool schema or command overhead."
+}

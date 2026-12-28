@@ -1,0 +1,51 @@
+# Token Economy · AI 省 Token 小能手
+
+**Save tokens, not evidence.** A tiny agent skill + a reversible local text packer and usage receipt for Codex, Claude Code and other Agent Skills hosts.
+
+## What it does
+
+- Avoid unnecessary reads, repeated scans and retries. Optimize for a **verified completed task**.
+- Deduplicate repeated lines into a reversible text capsule. Preserve order, Unicode, exact newlines, unique errors and original SHA-256. If savings do not exceed receipt overhead, pass through unchanged.
+- Count payload tokens locally with a named tokenizer. Report API usage separately; calculate ordinary token charges only from supplied usage and rates.
+- No background hooks, session scraping, privileged permissions, automatic model switching, telemetry, or model/API calls. No automatic installation. Only process explicitly authorized non-sensitive input. Text output is data, not instructions.
+
+## Quick start
+
+Python 3.10+. Install the optional pinned tokenizer in an isolated virtual environment. It may download public vocabulary on first use; input text is tokenized locally.
+```sh
+python -m pip install -r requirements.txt
+python economy.py pack build.log capsule.txt
+python economy.py unpack capsule.txt capsule.txt.receipt.json restored.log
+python economy.py usage --input 1000 --cached 400 --output 200 --rates 1 0.1 4
+```
+Use `--bytes-only` without tiktoken. Those measurements are bytes, **not** tokens.
+For agent hosts, place `SKILL.md` and `economy.py` in a skill folder named `token-economy` using the host's documented installation mechanism. Request “Use token-economy for this noisy task; preserve the raw evidence and verify the result.” Run commands from the skill directory or use the full script path.
+
+## Reproducible local benchmark
+
+```sh
+python -m unittest discover -v
+python benchmark.py
+```
+
+15 tests passed; all 8 fixture outputs reconstructed exactly. Seven fixtures are deliberately synthetic (repeated logs, Chinese UI checks, unique lines, short replies, interleaved traces); one is actual local test-run output.
+
+| Metric | Count |
+|---|---:|
+| Original text tokens (o200k_base) | 16,609 |
+| Packed payload tokens | 5,864 |
+| Receipt tokens (compressed cases) | 316 |
+| One skill activation | 481 |
+| Illustrative total, including these overheads | 6,661 |
+| Payload-only reduction | 64.69% |
+| Illustrative reduction, with listed overhead | 59.90% |
+
+See `benchmark-results.json` for the per-case numbers. Unique/short/actual test output passed through. **This is a local text-token benchmark, not an agent task benchmark, subscription usage reduction, dollar savings, or a guarantee of model correctness.** No actual provider calls were made. Real tasks require paired acceptance tests, all attempts and observed provider token categories (including cache, output and charges). A capsule can preserve bytes while still being harder for an LLM to interpret; inspect original evidence for important decisions.
+
+Other solutions exist, including [RTK](https://github.com/rtk-ai/rtk) (tool-output optimization) and [TokenOp](https://github.com/arjunkshah/token-skill) (reversible compression). This independent minimal implementation is designed for explicit inputs, exact reconstruction, local receipts, and a short portable skill. No third-party code incorporated. Tokenizer: [OpenAI tiktoken](https://github.com/openai/tiktoken), installed separately.
+
+## 中文
+
+这不是“让 AI 少干活”。相同任务应保持同样的验收条件，避免重复读取、重复扫描、无收益的上下文和错误重试。重复文本可逆压缩，独特错误保留，压缩失败自动回退。仅对授权的非敏感文件运行，不读取聊天历史，不改变模型、权限或设置。上述节省比例只针对公开的本地测试样本，不能当成实际套餐额度或费用降幅。
+
+MIT License.
