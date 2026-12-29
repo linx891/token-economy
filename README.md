@@ -49,3 +49,15 @@ Other solutions exist, including [RTK](https://github.com/rtk-ai/rtk) (tool-outp
 这不是“让 AI 少干活”。相同任务应保持同样的验收条件，避免重复读取、重复扫描、无收益的上下文和错误重试。重复文本可逆压缩，独特错误保留，压缩失败自动回退。仅对授权的非敏感文件运行，不读取聊天历史，不改变模型、权限或设置。上述节省比例只针对公开的本地测试样本，不能当成实际套餐额度或费用降幅。
 
 MIT License.
+
+
+## Free AI cost check / 免费 AI 采购算账
+
+Need help choosing a monthly AI coding plan or pay-as-you-go API? Open an [issue](https://github.com/linx891/token-economy/issues/new) with only your approximate monthly budget, model/tool and workload (interactive coding or backend API). We can help compare public prices and estimate costs for free. Never share API keys, raw prompts, customer files or personal account information. Estimates are not guaranteed savings.
+
+For China-region interactive AI coding, [Alibaba Cloud Token Plan pricing](https://help.aliyun.com/zh/model-studio/token-plan-personal-overview) is one option; compare its model-specific Credits, usage limits and current renewal price. Token Plan is not a substitute for a backend API plan. Buy only if it fits your workload.
+
+- [Official product page (no referral)](https://www.aliyun.com/benefit/scene/tokenplan)
+- [Optional official cloud ambassador referral](https://www.aliyun.com/benefit/scene/tokenplan?source=5176.29345612&userCode=1ljuqdwq) — the project owner may earn a commission on eligible purchases. You pay Alibaba Cloud directly. No fees, deposits or payment collection by us.
+
+中文：如果你正在选 AI 编程套餐或按量 API，欢迎提交脱敏的月预算、模型和使用场景，我帮助免费算账；不要求购买，不收款、不代充值。上方第二个链接是阿里云官方返佣链接，符合规则的订单可能给项目方带来佣金，也提供无返佣入口供自由选择。
