@@ -1,5 +1,7 @@
 # Token Economy · AI 省 Token 小能手
 
+**[💬 Share feedback / 使用反馈](https://github.com/linx891/token-economy/issues)** — Tell us whether you tried it, what changed in your workload, and what should improve. Issues are public; do not share API keys, private prompts, logs or account data. / 欢迎反馈使用情况、节省效果与建议；留言公开，请勿提交密钥、私密提示词、日志或账户数据。
+
 **Save tokens, not evidence.** A tiny agent skill + a reversible local text packer and usage receipt for Codex, Claude Code and other Agent Skills hosts.
 
 ## What it does
